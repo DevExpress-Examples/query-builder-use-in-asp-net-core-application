@@ -314,3 +314,11 @@ TesterMetadata.xml
 **/wwwroot/js
 **/wwwroot/css/icons
 **/package-lock.json
+
+# Local npm settings, lock file, backups, generated bundles
+.npmrc
+package-lock.json
+*.bak
+**/wwwroot/css/ace/
+*.db-shm
+*.db-wal

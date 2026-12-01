@@ -4,7 +4,6 @@ using AspNetCoreQueryBuilderApp.Services;
 using DevExpress.AspNetCore;
 using DevExpress.AspNetCore.Reporting;
 using DevExpress.DataAccess.Web;
-using DevExpress.XtraReports.Web.ClientControls;
 using DevExpress.XtraReports.Web.Extensions;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Builder;
@@ -13,7 +12,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
 
 namespace AspNetCoreQueryBuilderApp {
     public class Startup {
@@ -58,9 +56,8 @@ namespace AspNetCoreQueryBuilderApp {
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILoggerFactory loggerFactory) {
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env) {
             app.UseDevExpressControls();
-            System.Net.ServicePointManager.SecurityProtocol |= System.Net.SecurityProtocolType.Tls12;
             System.AppDomain.CurrentDomain.SetData("DataDirectory", env.ContentRootPath);
             if (env.IsDevelopment()) {
                 app.UseDeveloperExceptionPage();
@@ -69,13 +66,6 @@ namespace AspNetCoreQueryBuilderApp {
                 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
-            
-            var reportingLogger = loggerFactory.CreateLogger("Reporting");
-            Action<Exception, string> logError = (ex, message) => {
-                var errorString = string.Format("[{0}]: Exception occurred. Message: '{1}'. Exception Details:\r\n{2}", DateTime.Now, message, ex);
-                reportingLogger.LogError(errorString);
-            };
-            LoggerService.Initialize(logError);
 
             app.UseAuthentication();
             app.UseHttpsRedirection();
